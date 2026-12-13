@@ -1,0 +1,26 @@
+/* Tidebound Bastion page shell: one centred canvas, deep-sea backdrop. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #06222e; }
+body {
+  background:
+    radial-gradient(1100px 520px at 50% -10%, #14586e 0%, rgba(20, 88, 110, 0) 60%),
+    radial-gradient(900px 600px at 85% 115%, #0b3d4f 0%, rgba(11, 61, 79, 0) 55%),
+    linear-gradient(180deg, #082b3a 0%, #041a24 100%);
+  font-family: Georgia, "Times New Roman", serif;
+}
+#stage { position: fixed; inset: 0; display: grid; place-items: center; }
+#board {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(126, 211, 225, 0.25);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#status {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
