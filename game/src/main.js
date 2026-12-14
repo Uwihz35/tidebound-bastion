@@ -22,10 +22,10 @@ const params = new URLSearchParams(location.search);
 const shotName = params.get("shot");
 const seed = Number(params.get("seed") || 7);
 
-let mapIndex = 0;
+let mapIndex = shotName === "boss" ? 2 : 0;
 let carriedHp = null;
 let totalStars = 0;
-let state = createBattle(0, seed);
+let state = createBattle(mapIndex, seed);
 let busy = false;
 
 const ui = {

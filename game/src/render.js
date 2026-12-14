@@ -879,7 +879,7 @@ function drawUnit(ctx, state, unit, ui, time) {
     ctx.closePath();
     ctx.fill();
   }
-  drawUnitFigure(ctx, unit, px, py + 2 + lift, unit.cls === "brute" || unit.cls === "tideking" ? 1.14 : 1, time, {
+  drawUnitFigure(ctx, unit, px, py + 2 + lift, unit.cls === "brute" || unit.cls === "tideking" ? 1.34 : 1.18, time, {
     dim: unit.acted && !isActive,
   });
   if (unit.flash > 0) {
@@ -897,7 +897,7 @@ function drawUnit(ctx, state, unit, ui, time) {
   ctx.fillStyle = "rgba(3,22,32,0.82)";
   roundRect(ctx, bx - 2, by - 13, w + 4, 24, 5);
   ctx.fill();
-  text(ctx, unit.name, px, by - 6, 11.5, unit.side === "player" ? "#c9f2ff" : "#ffd2cb", "center", "800");
+  text(ctx, unit.name, px, by - 6, 13, unit.side === "player" ? "#c9f2ff" : "#ffd2cb", "center", "800");
   ctx.fillStyle = "rgba(255,255,255,0.22)";
   ctx.fillRect(bx, by + 2, w, 6);
   const frac = Math.max(0, unit.hp / unit.maxHp);
@@ -988,9 +988,9 @@ function drawForecast(ctx, state, ui) {
   text(ctx, `⚔ FORECAST: ${attacker.name} → ${defender.name}`, SIDE_X + 28, y0 + 18, 15.5, "#ffd2cb", "left", "800");
   text(ctx, `${fc.damage} DMG`, SIDE_X + 70, y0 + 50, 24, GOLD, "center", "800");
   text(ctx, `${fc.hit}% HIT`, SIDE_X + 185, y0 + 50, 24, fc.hit >= 70 ? "#8affc1" : "#ffd166", "center", "800");
-  text(ctx, `${fc.crit}% CRIT`, SIDE_X + 292, y0 + 50, 19, INK, "center", "800");
+  text(ctx, `${fc.crit}% CRIT`, SIDE_X + 276, y0 + 50, 17, INK, "center", "800");
   text(ctx, fc.lethal ? "☠ LETHAL" : fc.counter ? `counter ${fc.counter.damage} @ ${fc.counter.hit}%` : "no counter",
-    SIDE_X + SIDE_W - 28, y0 + 50, 14.5, fc.lethal ? CORAL : DIM, "right", "800");
+    SIDE_X + SIDE_W - 24, y0 + 50, 13.5, fc.lethal ? CORAL : DIM, "right", "800");
   const why = fc.reasons.length ? fc.reasons.join(" · ") : "clear shot";
   text(ctx, why, SIDE_X + 28, y0 + 74, 12.5, DIM, "left", "600");
 }
@@ -1092,7 +1092,7 @@ function drawHelp(ctx, ui) {
     ["Your turn", "The gold arrow marks the active unit. Blue tiles are its move range"],
     ["", "(the number is the path cost; orange tiles flood at round end)."],
     ["Attack", "Red-ringed enemies are in weapon range. Hover one for the forecast:"],
-    ["", "damage, hit %, crit, cover, current drift and the counterattack."],
+    ["", "damage, hit %, crit, cover, drift, flanking and the counterattack."],
     ["Ability (1)", "Warden shoves · Arbalist pierces cover · Tidecaller drags or heals ·"],
     ["", "Boatwright launches a skiff. Each recharges over 3 rounds."],
     ["The tide", "LOW → RISING (cyan warning) → HIGH (flood + sweep) → FALLING."],

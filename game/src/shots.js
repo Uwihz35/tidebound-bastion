@@ -31,7 +31,7 @@ export function applyShot(state, ui, shot) {
     place(state, "Sari", 4, 3, 24);
     place(state, "Bima", 3, 1, 20);
     place(state, "Nara", 2, 5, 17);
-    place(state, "Jaka", 4, 5, 24);
+    place(state, "Jaka", 7, 3, 24);
     const raiders = state.units.filter((u) => u.cls === "raider");
     const slingers = state.units.filter((u) => u.cls === "slinger");
     raiders[0].x = 6; raiders[0].y = 3; raiders[0].hp = 15;
@@ -43,7 +43,7 @@ export function applyShot(state, ui, shot) {
     state.log = [
       "Sari hits Raider for 9 [88%].",
       "TIDE RISING — cyan tiles flood at the end of this round!",
-      "Bima on the tower: +1 range, +10 hit. The current will bend a long shot.",
+      "Jaka flanks the Raider: Bima's shot gains +10 hit, +2 damage.",
     ];
     ui.inspect = active;
     ui.forecastTarget = raiders[0];
@@ -103,6 +103,31 @@ export function applyShot(state, ui, shot) {
     ui.inspect = active;
     ui.mode = "ability";
     ui.message = "Shove: push the gold-ringed Brute 2 tiles — into deep water for +5 sweep damage.";
+    return true;
+  }
+  if (shot === "boss") {
+    state.round = 4;
+    state.tide = 1; // RISING: the King hastens the flood on even rounds
+    place(state, "Sari", 7, 4, 23);
+    place(state, "Bima", 3, 1, 15);
+    place(state, "Nara", 4, 6, 18);
+    place(state, "Jaka", 5, 2, 20);
+    const king = place(state, "Tide King", 6, 4, 41);
+    const eels = state.units.filter((u) => u.cls === "eelrider");
+    eels[0].x = 8; eels[0].y = 3; eels[0].hp = 18;
+    eels[1].x = 8; eels[1].y = 5; eels[1].hp = 24;
+    place(state, "Cultist", 9, 2, 16);
+    place(state, "Slinger", 9, 6, 12);
+    place(state, "Brute", 9, 4, 29);
+    const active = setQueue(state, "Sari", ["Jaka", "Eel Rider", "Nara", "Tide King", "Bima", "Cultist", "Brute"]);
+    state.log = [
+      "The Tide King hastens the flood — the reef drowns early!",
+      "Eel Riders cross deep water like it is dry land.",
+      "Sari faces the King: shove him off his tower, or strike now.",
+    ];
+    ui.inspect = active;
+    ui.forecastTarget = king;
+    ui.message = "Final map — Throne of Wrecks: dethrone the Tide King before the reef goes under.";
     return true;
   }
   if (shot === "victory") {

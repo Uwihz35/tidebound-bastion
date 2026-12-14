@@ -245,6 +245,11 @@ export function forecastAttack(state, attacker, defender, options = {}) {
   if (isFlooded(state, defender.x, defender.y) && !boatAt(state, defender.x, defender.y)) {
     hit += 10; damage += 2; reasons.push("swimming target +10, +2 dmg");
   }
+  const flanker = state.units.find((u) => u.alive && u.side === attacker.side && u.id !== attacker.id
+    && manhattan(u, defender) === 1
+    && ((u.x - defender.x) * (from.x - defender.x) < 0
+      || (u.y - defender.y) * (from.y - defender.y) < 0));
+  if (flanker) { hit += 10; damage += 2; reasons.push(`flanked by ${flanker.name} +10, +2 dmg`); }
   hit = Math.max(5, Math.min(100, hit));
   let counter = null;
   const counterRange = weaponRange(state, defender);
